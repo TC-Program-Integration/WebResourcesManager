@@ -2,6 +2,8 @@
 
 Our feature fork of [MscrmTools/MsCrmTools.WebResourcesManager](https://github.com/MscrmTools/MsCrmTools.WebResourcesManager) (base commit `93e9bf3`): link Dataverse web resources to local files in your repository, edit them in your own editor with live file watching, build before pushing, compare differences, and push safely to dev/test environments or via the XrmToolBox CLI. **Version 2.2026.11.20** (plus CLI workflow and creating new linked web resources on `main`).
 
+**Documentation**: [Web Resources Manager documentation](https://tc-program-integration.github.io/docs/tools/plugins/web-resources-manager/)
+
 ## What it does
 - **Guided 4-step workflow (`Load → Link files → Review → Push`)**:
   - **Load**: choose a solution, load all web resources across the organization, open a local folder, or reopen a recent solution (remembers the last solution on connect).
