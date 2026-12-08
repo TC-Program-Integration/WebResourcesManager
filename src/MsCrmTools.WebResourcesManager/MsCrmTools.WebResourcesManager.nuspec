@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>TCProgramIntegration.WebResourcesManager</id>
+    <version>2.2026.11.20</version>
+    <title>WebResources Manager (TC-Program-Integration Fork)</title>
+    <authors>MscrmTools, TC-Program-Integration contributors</authors>
+    <owners>TC-Program-Integration</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">GPL-3.0-or-later</license>
+    <projectUrl>https://github.com/TC-Program-Integration/WebResourcesManager</projectUrl>
+    <repository type="git" url="https://github.com/TC-Program-Integration/WebResourcesManager.git" />
+    <description>Fork of MsCrmTools WebResources Manager with guided 4-step UI, multi-theme support, file links and watching, build-before-push, dev/test safety guards, and CLI workflow support.</description>
+    <tags>XrmToolBox Plugin WebResourcesManager Dataverse</tags>
+    <dependencies>
+      <dependency id="XrmToolBox" version="1.2025.10.74" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="bin\Release\MscrmTools.WebresourcesManager.dll" target="lib\net48\Plugins" />
+    <file src="bin\Release\Fizzler.dll" target="lib\net48\Plugins" />
+    <file src="bin\Release\Yahoo.Yui.Compressor.dll" target="lib\net48\Plugins" />
+    <file src="bin\Release\Svg.dll" target="lib\net48\Plugins" />
+    <file src="bin\Release\EcmaScript.NET.dll" target="lib\net48\Plugins" />
+  </files>
+</package>

@@ -1,0 +1,30 @@
+﻿{
+    "version":  "2.0.0",
+    "tasks":  [
+                  {
+                      "label":  "build",
+                      "type":  "shell",
+                      "command":  "dotnet",
+                      "args":  [
+                                   "build",
+                                   "-c",
+                                   "Release"
+                               ],
+                      "group":  {
+                                    "kind":  "build",
+                                    "isDefault":  true
+                                },
+                      "problemMatcher":  "$msCompile"
+                  },
+                  {
+                      "label":  "build + deploy",
+                      "type":  "shell",
+                      "command":  "dotnet",
+                      "args":  [
+                                   "build"
+                               ],
+                      "group":  "build",
+                      "problemMatcher":  "$msCompile"
+                  }
+              ]
+}

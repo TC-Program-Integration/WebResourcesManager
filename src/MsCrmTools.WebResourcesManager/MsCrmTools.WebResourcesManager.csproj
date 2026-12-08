@@ -1,0 +1,535 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DD6AF32E-4585-44A8-8561-D656A53336D3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MscrmTools.WebresourcesManager</RootNamespace>
+    <AssemblyName>MscrmTools.WebresourcesManager</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.IO.Compression, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Activities" />
+    <Reference Include="System.Activities.Presentation" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Workflow.Activities" />
+    <Reference Include="System.Workflow.ComponentModel" />
+    <Reference Include="System.Workflow.Runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AppCode\Args\InvalidFilesEventArgs.cs" />
+    <Compile Include="AppCode\Args\NodeSelectedEventArgs.cs" />
+    <Compile Include="AppCode\Args\ResourceEventArgs.cs" />
+    <Compile Include="AppCode\Args\StateEventArgs.cs" />
+    <Compile Include="AppCode\DockContentExtensions.cs" />
+    <Compile Include="AppCode\Editors\DependencyXmlEditor.cs" />
+    <Compile Include="AppCode\EventManager.cs" />
+    <Compile Include="AppCode\Exceptions\MoreRecentRecordExistsException.cs" />
+    <Compile Include="AppCode\Exceptions\UnknownExtensionException.cs" />
+    <Compile Include="AppCode\JsBeautifier\Beautifier.cs" />
+    <Compile Include="AppCode\JsBeautifier\BeautifierFlags.cs" />
+    <Compile Include="AppCode\JsBeautifier\BeautifierOptions.cs" />
+    <Compile Include="AppCode\JsBeautifier\BraceStyle.cs" />
+    <Compile Include="AppCode\FileLinkMatcher.cs" />
+    <Compile Include="AppCode\LineDiff.cs" />
+    <Compile Include="AppCode\HelpContent.cs" />
+    <Compile Include="AppCode\PathSafety.cs" />
+    <Compile Include="AppCode\SharedLinksFile.cs" />
+    <Compile Include="AppCode\BuildRunner.cs" />
+    <Compile Include="AppCode\EnvironmentPusher.cs" />
+    <Compile Include="AppCode\WebResourcesManagerCliWorkflow.cs" />
+    <Compile Include="AppCode\LinkedFileWatcher.cs" />
+    <Compile Include="AppCode\ListConverter.cs" />
+    <Compile Include="AppCode\ListViewItemComparer.cs" />
+    <Compile Include="AppCode\LoadResourcesSettings.cs" />
+    <Compile Include="AppCode\Script\CdsForm.cs" />
+    <Compile Include="AppCode\Script\CdsFormControl.cs" />
+    <Compile Include="AppCode\Script\CdsHomePageGrid.cs" />
+    <Compile Include="AppCode\Script\CdsView.cs" />
+    <Compile Include="AppCode\Script\IUiUtem.cs" />
+    <Compile Include="AppCode\Script\Script.cs" />
+    <Compile Include="AppCode\Script\ScriptsManager.cs" />
+    <Compile Include="AppCode\Script\XmlExtensions.cs" />
+    <Compile Include="AppCode\Settings.cs" />
+    <Compile Include="AppCode\Solution.Static.cs" />
+    <Compile Include="AppCode\TreeNodeSorter.cs" />
+    <Compile Include="AppCode\UpdateResourcesResult.cs" />
+    <Compile Include="AppCode\UpdateResourcesSettings.cs" />
+    <Compile Include="AppCode\Webresource.Static.cs" />
+    <Compile Include="AppCode\Webresource.BulkStatic.cs" />
+    <Compile Include="AppCode\Webresource.cs" />
+    <Compile Include="AppCode\WebresourceMapper.cs" />
+    <Compile Include="CustomControls\CssNode.cs" />
+    <Compile Include="CustomControls\DataNode.cs" />
+    <Compile Include="CustomControls\FolderNode.cs" />
+    <Compile Include="CustomControls\GifNode.cs" />
+    <Compile Include="CustomControls\IcoNode.cs" />
+    <Compile Include="CustomControls\JpgNode.cs" />
+    <Compile Include="CustomControls\PngNode.cs" />
+    <Compile Include="CustomControls\ResxNode.cs" />
+    <Compile Include="CustomControls\SilverlightNode.cs" />
+    <Compile Include="CustomControls\VectorNode.cs" />
+    <Compile Include="CustomControls\WebpageNode.cs" />
+    <Compile Include="CustomControls\XslNode.cs" />
+    <Compile Include="Forms\CodeEditor\CharacterRange.cs" />
+    <Compile Include="Forms\CodeEditor\FindReplace\FindOption.cs" />
+    <Compile Include="Forms\CodeEditor\FindReplace\FindReplace.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Forms\CodeEditor\FindReplace\FindReplaceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CodeEditor\FindReplace\FindReplaceDialog.Designer.cs">
+      <DependentUpon>FindReplaceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CodeEditor\GoTo\GoTo.cs" />
+    <Compile Include="Forms\CodeEditor\GoTo\GoToDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CodeEditor\GoTo\GoToDialog.Designer.cs">
+      <DependentUpon>GoToDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ConcurrencySummaryDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ConcurrencySummaryDialog.Designer.cs">
+      <DependentUpon>ConcurrencySummaryDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Contents\BaseContentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Contents\BaseContentForm.Designer.cs">
+      <DependentUpon>BaseContentForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Contents\CodeEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Contents\CodeEditorForm.Designer.cs">
+      <DependentUpon>CodeEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Contents\ImageContentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Contents\ImageContentForm.Designer.cs">
+      <DependentUpon>ImageContentForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Contents\ResxContentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Contents\ResxContentForm.Designer.cs">
+      <DependentUpon>ResxContentForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CreateEventDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CreateEventDialog.designer.cs">
+      <DependentUpon>CreateEventDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomFolderBrowserDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomFolderBrowserDialog.designer.cs">
+      <DependentUpon>CustomFolderBrowserDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DependencyDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DependencyDialog.designer.cs">
+      <DependentUpon>DependencyDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DiffViewerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FileLinksDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\HelpDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\StartPageContent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ScriptFormPicker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PushChangesDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\InvalidFilenamesDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\InvalidFilenamesDialog.Designer.cs">
+      <DependentUpon>InvalidFilenamesDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\NewFolderDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\NewFolderDialog.designer.cs">
+      <DependentUpon>NewFolderDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\NewRootDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\NewRootDialog.designer.cs">
+      <DependentUpon>NewRootDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\NewWebResourceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\NewWebResourceDialog.designer.cs">
+      <DependentUpon>NewWebResourceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PendingUpdatesDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PendingUpdatesDialog.Designer.cs">
+      <DependentUpon>PendingUpdatesDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\RenameWebResourceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\RenameWebResourceDialog.designer.cs">
+      <DependentUpon>RenameWebResourceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ResourcePropertiesDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ResourcePropertiesDialog.Designer.cs">
+      <DependentUpon>ResourcePropertiesDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SettingsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SettingsDialog.Designer.cs">
+      <DependentUpon>SettingsDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SolutionPicker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SolutionPicker.designer.cs">
+      <DependentUpon>SolutionPicker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\UnusedWebResourcesListDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\UnusedWebResourcesListDialog.designer.cs">
+      <DependentUpon>UnusedWebResourcesListDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\UpdateEntityImageDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\UpdateEntityImageDialog.Designer.cs">
+      <DependentUpon>UpdateEntityImageDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\WebresourcesTreeView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\WebresourcesTreeView.Designer.cs">
+      <DependentUpon>WebresourcesTreeView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\WebResourceTypeSelectorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\WebResourceTypeSelectorDialog.designer.cs">
+      <DependentUpon>WebResourceTypeSelectorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ConfirmDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DetailsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IWebresourceNode.cs" />
+    <Compile Include="MyPlugin.cs" />
+    <Compile Include="MyPluginControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MyPluginControl.Guided.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MyPluginControl.designer.cs">
+      <DependentUpon>MyPluginControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Guided\ActionRow.cs" />
+    <Compile Include="UI\Guided\Controls.cs" />
+    <Compile Include="UI\Guided\Cue.cs" />
+    <Compile Include="UI\Guided\Layout.cs" />
+    <Compile Include="UI\Guided\Look.cs" />
+    <Compile Include="UI\Guided\Native.cs" />
+    <Compile Include="UI\Guided\Shell.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\JavaScriptNode.cs" />
+    <Compile Include="CustomControls\WebresourceNode.cs" />
+    <Compile Include="UserControls\WebResourceTypePicker.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\WebResourceTypePicker.designer.cs">
+      <DependentUpon>WebResourceTypePicker.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="MsCrmTools.WebResourcesManager.nuspec" />
+    <None Include="Resources\component.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Forms\CodeEditor\FindReplace\FindReplaceDialog.resx">
+      <DependentUpon>FindReplaceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CodeEditor\GoTo\GoToDialog.resx">
+      <DependentUpon>GoToDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ConcurrencySummaryDialog.resx">
+      <DependentUpon>ConcurrencySummaryDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Contents\BaseContentForm.resx">
+      <DependentUpon>BaseContentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Contents\CodeEditorForm.resx">
+      <DependentUpon>CodeEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Contents\ImageContentForm.resx">
+      <DependentUpon>ImageContentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Contents\ResxContentForm.resx">
+      <DependentUpon>ResxContentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CreateEventDialog.resx">
+      <DependentUpon>CreateEventDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CustomFolderBrowserDialog.resx">
+      <DependentUpon>CustomFolderBrowserDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DependencyDialog.resx">
+      <DependentUpon>DependencyDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\InvalidFilenamesDialog.resx">
+      <DependentUpon>InvalidFilenamesDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\NewFolderDialog.resx">
+      <DependentUpon>NewFolderDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\NewRootDialog.resx">
+      <DependentUpon>NewRootDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\NewWebResourceDialog.resx">
+      <DependentUpon>NewWebResourceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PendingUpdatesDialog.resx">
+      <DependentUpon>PendingUpdatesDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\RenameWebResourceDialog.resx">
+      <DependentUpon>RenameWebResourceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ResourcePropertiesDialog.resx">
+      <DependentUpon>ResourcePropertiesDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SettingsDialog.resx">
+      <DependentUpon>SettingsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SolutionPicker.resx">
+      <DependentUpon>SolutionPicker.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\UnusedWebResourcesListDialog.resx">
+      <DependentUpon>UnusedWebResourcesListDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\UpdateEntityImageDialog.resx">
+      <DependentUpon>UpdateEntityImageDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\WebresourcesTreeView.resx">
+      <DependentUpon>WebresourcesTreeView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\WebResourceTypeSelectorDialog.resx">
+      <DependentUpon>WebResourceTypeSelectorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyPluginControl.resx">
+      <DependentUpon>MyPluginControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\WebResourceTypePicker.resx">
+      <DependentUpon>WebResourceTypePicker.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\check_box.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\check_box_uncheck.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Delete16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\check %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\layers.png" />
+  </ItemGroup>
+  <PropertyGroup>
+    <XrmToolBoxExtensibilityDll Condition="'$(XrmToolBoxExtensibilityDll)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\external\XrmToolBox\XrmToolBox.Extensibility\bin\$(Configuration)\XrmToolBox.Extensibility.dll')">$(MSBuildProjectDirectory)\..\..\external\XrmToolBox\XrmToolBox.Extensibility\bin\$(Configuration)\XrmToolBox.Extensibility.dll</XrmToolBoxExtensibilityDll>
+    <XrmToolBoxExtensibilityDll Condition="'$(XrmToolBoxExtensibilityDll)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\external\XrmToolBox\XrmToolBox.Extensibility\bin\Release\XrmToolBox.Extensibility.dll')">$(MSBuildProjectDirectory)\..\..\external\XrmToolBox\XrmToolBox.Extensibility\bin\Release\XrmToolBox.Extensibility.dll</XrmToolBoxExtensibilityDll>
+    <XrmToolBoxExtensibilityDll Condition="'$(XrmToolBoxExtensibilityDll)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox.Extensibility\bin\$(Configuration)\XrmToolBox.Extensibility.dll')">$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox.Extensibility\bin\$(Configuration)\XrmToolBox.Extensibility.dll</XrmToolBoxExtensibilityDll>
+    <XrmToolBoxExtensibilityDll Condition="'$(XrmToolBoxExtensibilityDll)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox.Extensibility\bin\Release\XrmToolBox.Extensibility.dll')">$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox.Extensibility\bin\Release\XrmToolBox.Extensibility.dll</XrmToolBoxExtensibilityDll>
+    <XrmToolBoxExtensibilityDll Condition="'$(XrmToolBoxExtensibilityDll)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox.Extensibility\bin\Debug\XrmToolBox.Extensibility.dll')">$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox.Extensibility\bin\Debug\XrmToolBox.Extensibility.dll</XrmToolBoxExtensibilityDll>
+    <XrmToolBoxExe Condition="'$(XrmToolBoxExe)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\external\XrmToolBox\XrmToolBox\bin\$(Configuration)\XrmToolBox.exe')">$(MSBuildProjectDirectory)\..\..\external\XrmToolBox\XrmToolBox\bin\$(Configuration)\XrmToolBox.exe</XrmToolBoxExe>
+    <XrmToolBoxExe Condition="'$(XrmToolBoxExe)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox\bin\$(Configuration)\XrmToolBox.exe')">$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox\bin\$(Configuration)\XrmToolBox.exe</XrmToolBoxExe>
+    <XrmToolBoxExe Condition="'$(XrmToolBoxExe)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox\bin\Release\XrmToolBox.exe')">$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox\bin\Release\XrmToolBox.exe</XrmToolBoxExe>
+    <XrmToolBoxExe Condition="'$(XrmToolBoxExe)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox\bin\Debug\XrmToolBox.exe')">$(MSBuildProjectDirectory)\..\..\..\..\XrmToolBox\XrmToolBox\bin\Debug\XrmToolBox.exe</XrmToolBoxExe>
+  </PropertyGroup>
+  <Target Name="EnsureXrmToolBoxExtensibility" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(XrmToolBoxExtensibilityDll)') And '$(UseXrmToolBoxNuGet)' != 'true'">
+    <Error Text="XrmToolBox.Extensibility.dll from the TC-Program-Integration/XrmToolBox fork was not found (checked external\XrmToolBox and ..\XrmToolBox)." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="XrmToolBox.Extensibility" Condition="Exists('$(XrmToolBoxExtensibilityDll)')">
+      <HintPath>$(XrmToolBoxExtensibilityDll)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="XrmToolBox" Condition="Exists('$(XrmToolBoxExe)')">
+      <HintPath>$(XrmToolBoxExe)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <PackageReference Include="XrmToolBoxPackage" Version="1.2025.10.74" ExcludeAssets="runtime" Condition="'$(UseXrmToolBoxNuGet)' == 'true' And !Exists('$(XrmToolBoxExtensibilityDll)')" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DockPanelSuite">
+      <Version>3.0.6</Version>
+    </PackageReference>
+    <PackageReference Include="DockPanelSuite.ThemeVS2015">
+      <Version>3.0.6</Version>
+    </PackageReference>
+    <PackageReference Include="ILMerge">
+      <Version>3.0.41</Version>
+    </PackageReference>
+    <PackageReference Include="jacobslusser.ScintillaNET">
+      <Version>3.6.3</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies">
+      <Version>9.0.2.59</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.CrmSdk.XrmTooling.CoreAssembly">
+      <Version>9.1.1.65</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.IdentityModel">
+      <Version>7.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications">
+      <Version>7.1.3</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Web.Xdt">
+      <Version>3.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="MscrmTools.Xrm.Connection">
+      <Version>1.2025.9.64</Version>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.3</Version>
+    </PackageReference>
+    <PackageReference Include="NuGet.Core">
+      <Version>2.14.0</Version>
+    </PackageReference>
+    <PackageReference Include="NuGet.Protocol">
+      <Version>6.14.3</Version>
+    </PackageReference>
+    <PackageReference Include="Svg">
+      <Version>3.1.1</Version>
+    </PackageReference>
+    <PackageReference Include="System.Security.Cryptography.Cng">
+      <Version>5.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Security.Cryptography.Pkcs">
+      <Version>5.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="YUICompressor.NET">
+      <Version>3.0.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <!-- Shared WinForms kit (XrmTools.UI), compiled into this plugin. external\ copy first, then the sibling folder -->
+  <PropertyGroup>
+    <XrmToolsUIDir Condition="'$(XrmToolsUIDir)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\external\XrmTools.UI\XrmTools.UI.projitems')">$(MSBuildProjectDirectory)\..\..\external\XrmTools.UI\</XrmToolsUIDir>
+    <XrmToolsUIDir Condition="'$(XrmToolsUIDir)' == ''">$(MSBuildProjectDirectory)\..\..\..\XrmTools.UI\</XrmToolsUIDir>
+  </PropertyGroup>
+  <Import Project="$(XrmToolsUIDir)XrmTools.UI.projitems" Label="Shared" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <ILMergeExe Condition="Exists('$(NuGetPackageRoot)ilmerge\3.0.41\tools\net452\ILMerge.exe')">$(NuGetPackageRoot)ilmerge\3.0.41\tools\net452\ILMerge.exe</ILMergeExe>
+    <ILMergeExe Condition="'$(ILMergeExe)' == '' And Exists('$(SolutionDir)packages\ILMerge.3.0.41\tools\net452\ILMerge.exe')">$(SolutionDir)packages\ILMerge.3.0.41\tools\net452\ILMerge.exe</ILMergeExe>
+    <PostBuildEvent>IF NOT EXIST Plugins mkdir Plugins
+IF $(ConfigurationName) == Release IF NOT "$(ILMergeExe)" == "" "$(ILMergeExe)" /targetplatform:v4,"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.2" /lib:"C:\Windows\Microsoft.Net\Framework64\v4.0.30319" /out:"$(TargetDir)Plugins\$(TargetFileName)" "$(TargetFileName)" "$(TargetDir)Fizzler.dll" "$(TargetDir)Yahoo.Yui.Compressor.dll" "$(TargetDir)svg.dll" "$(TargetDir)EcmaScript.NET.dll"
+IF "$(ILMergeExe)" == "" COPY /Y "$(TargetFileName)" "$(TargetDir)Plugins"
+IF $(ConfigurationName) == Debug COPY /Y "$(TargetFileName)" "$(TargetDir)Plugins"</PostBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

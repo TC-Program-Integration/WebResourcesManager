@@ -1,0 +1,26 @@
+﻿root = true
+
+# Lint/format rules apply ONLY to the files added by our patches (patches/0001-0015), so upstream's code,
+# which has its own style and plenty of unused usings, stays untouched and silent.
+# New files of ours: add them to the list below.
+
+[src/MsCrmTools.WebResourcesManager/{AppCode/BuildRunner.cs,AppCode/EnvironmentPusher.cs,AppCode/FileLinkMatcher.cs,AppCode/HelpContent.cs,AppCode/LineDiff.cs,AppCode/LinkedFileWatcher.cs,AppCode/PathSafety.cs,AppCode/SharedLinksFile.cs,Forms/DiffViewerForm.cs,Forms/FileLinksDialog.cs,Forms/HelpDialog.cs,Forms/PushChangesDialog.cs,Forms/ScriptFormPicker.cs,Forms/TextOutputDialog.cs}]
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_using_directive_placement = outside_namespace
+dotnet_sort_system_directives_first = false
+dotnet_separate_import_directive_groups = false
+
+# Unused usings / members
+dotnet_diagnostic.IDE0005.severity = warning
+dotnet_diagnostic.IDE0051.severity = suggestion
+dotnet_diagnostic.IDE0052.severity = suggestion
+dotnet_diagnostic.IDE0060.severity = suggestion

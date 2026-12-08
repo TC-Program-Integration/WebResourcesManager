@@ -1,0 +1,198 @@
+<Project>
+  <!--
+    Lets the legacy (non SDK-style) MsCrmTools.WebResourcesManager project build with `dotnet build` and load in
+    VS Code, with no Visual Studio and no admin rights. Applies only to the dotnet CLI's MSBuild
+    (MSBuildRuntimeType=Core): Visual Studio's MSBuild and the CI workflow ignore all of it.
+
+    What it works around:
+      1. no .NET Framework 4.8 targeting pack      -> reference assemblies come from a NuGet package
+      2. binary .resx resources (images)           -> preserialized resources + System.Resources.Extensions
+      3. NuGet package DLLs are never referenced   -> the XrmToolsPackageReferences target below reads
+         (dotnet's MSBuild lacks the legacy-project    obj\project.assets.json and adds them as <Reference>
+         package-asset resolution)
+      4. ILMerge post-build step needs VS tooling  -> disabled (CI turns it off too, see build.yml)
+  -->
+  <PropertyGroup Condition="'$(MSBuildRuntimeType)' == 'Core'">
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+    <!-- Both are needed for the build to report IDE* diagnostics (e.g. unused usings, see .editorconfig, which limits
+         them to our own files). Doc-comment warnings are silenced: doc completeness isn't enforced. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- a legacy project ignores GenerateDocumentationFile; it needs the output file named explicitly -->
+    <DocumentationFile>$(MSBuildProjectDirectory)\obj\$(Configuration)\$(AssemblyName).xml</DocumentationFile>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS1587</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MSBuildRuntimeType)' == 'Core'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+    <!-- The IDE* code-style analyzers (unused usings...) that SDK-style projects get implicitly; see .editorconfig -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="4.14.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- A legacy project doesn't pick up a package's analyzers by itself, so hand them to the compiler explicitly -->
+  <ItemGroup Condition="'$(MSBuildRuntimeType)' == 'Core'">
+    <Analyzer Include="$(NuGetPackageRoot)microsoft.codeanalysis.csharp.codestyle\4.14.0\analyzers\dotnet\cs\Microsoft.CodeAnalysis.CodeStyle.dll"
+              Condition="Exists('$(NuGetPackageRoot)microsoft.codeanalysis.csharp.codestyle\4.14.0\analyzers\dotnet\cs\Microsoft.CodeAnalysis.CodeStyle.dll')" />
+    <Analyzer Include="$(NuGetPackageRoot)microsoft.codeanalysis.csharp.codestyle\4.14.0\analyzers\dotnet\cs\Microsoft.CodeAnalysis.CSharp.CodeStyle.dll"
+              Condition="Exists('$(NuGetPackageRoot)microsoft.codeanalysis.csharp.codestyle\4.14.0\analyzers\dotnet\cs\Microsoft.CodeAnalysis.CSharp.CodeStyle.dll')" />
+  </ItemGroup>
+
+  <UsingTask TaskName="XrmToolsReadPackageReferences" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll"
+             Condition="'$(MSBuildRuntimeType)' == 'Core'">
+    <ParameterGroup>
+      <AssetsFile ParameterType="System.String" Required="true" />
+      <PackageRoot ParameterType="System.String" Required="true" />
+      <References ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Using Namespace="Microsoft.Build.Utilities" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // project.assets.json is written by NuGet with a fixed 2-space layout:
+        //   targets (2) > framework (4) > "id/version" (6) > "compile" (8) > "lib/net48/x.dll" (10)
+        var items = new List<Microsoft.Build.Framework.ITaskItem>();
+        var packageLine = new Regex("^      \"([^\"/]+)/([^\"]+)\": \\{");
+        var fileLine = new Regex("^          \"([^\"]+)\": ");
+        bool inTargets = false, inCompile = false;
+        string id = null, version = null;
+        foreach (var line in File.ReadAllLines(AssetsFile))
+        {
+            if (line == "  \"targets\": {") { inTargets = true; continue; }
+            if (!inTargets) continue;
+            if (line.StartsWith("  ") && !line.StartsWith("   ")) break;        // left the targets section
+            var m = packageLine.Match(line);
+            if (m.Success) { id = m.Groups[1].Value.ToLowerInvariant(); version = m.Groups[2].Value; inCompile = false; continue; }
+            if (line == "        \"compile\": {") { inCompile = true; continue; }
+            if (inCompile && line.StartsWith("        }")) { inCompile = false; continue; }
+            if (!inCompile) continue;
+            m = fileLine.Match(line);
+            if (!m.Success || m.Groups[1].Value.EndsWith("_._")) continue;
+            var path = Path.Combine(PackageRoot, id, version, m.Groups[1].Value.Replace('/', Path.DirectorySeparatorChar));
+            var item = new TaskItem(Path.GetFileNameWithoutExtension(path));
+            item.SetMetadata("HintPath", path);
+            items.Add(item);
+        }
+        References = items.ToArray();
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!-- Reference every compile-time DLL of the restored packages, except the ones the framework itself provides
+       (what NuGet's conflict resolution does in Visual Studio): avoids hundreds of MSB3277 version-conflict warnings. -->
+  <Target Name="XrmToolsPackageReferences" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(MSBuildRuntimeType)' == 'Core' And Exists('$(ProjectAssetsFile)')">
+    <XrmToolsReadPackageReferences AssetsFile="$(ProjectAssetsFile)" PackageRoot="$(NuGetPackageRoot)">
+      <Output TaskParameter="References" ItemName="_XrmToolsPackageReference" />
+    </XrmToolsReadPackageReferences>
+    <ItemGroup>
+      <Reference Include="@(_XrmToolsPackageReference)"
+                 Condition="!Exists('$(TargetFrameworkRootPath).NETFramework\v4.8\%(Filename).dll') And !Exists('$(TargetFrameworkRootPath).NETFramework\v4.8\Facades\%(Filename).dll')" />
+    </ItemGroup>
+  </Target>
+
+  <UsingTask TaskName="XrmToolsFilterPreserializedResources" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll"
+             Condition="'$(MSBuildRuntimeType)' == 'Core' And '$(OS)' == 'Windows_NT'">
+    <ParameterGroup>
+      <EmbeddedResources ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <IntermediateDir ParameterType="System.String" Required="true" />
+      <ManifestFile ParameterType="System.String" Required="true" />
+      <ScriptFile ParameterType="System.String" Required="true" />
+      <Count ParameterType="System.Int32" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Collections.Generic" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var lines = new List<string>();
+        var marker = "System.Resources.Extensions";
+        foreach (var item in EmbeddedResources)
+        {
+            if (!string.Equals(item.GetMetadata("Extension"), ".resx", StringComparison.OrdinalIgnoreCase)) continue;
+            var resPath = item.GetMetadata("OutputResource");
+            if (string.IsNullOrEmpty(resPath))
+            {
+                var manifestName = item.GetMetadata("ManifestResourceName");
+                if (string.IsNullOrEmpty(manifestName)) continue;
+                resPath = Path.Combine(IntermediateDir, manifestName + ".resources");
+            }
+            if (!File.Exists(resPath)) continue;
+            var text = Encoding.ASCII.GetString(File.ReadAllBytes(resPath));
+            if (text.IndexOf(marker, StringComparison.Ordinal) >= 0)
+            {
+                lines.Add(item.GetMetadata("FullPath") + "|" + resPath);
+            }
+        }
+        if (lines.Count > 0)
+        {
+            File.WriteAllLines(ManifestFile, lines, new UTF8Encoding(false));
+            File.WriteAllText(ScriptFile,
+                "param([string]$Manifest)\r\n" +
+                "$ErrorActionPreference = 'Stop'\r\n" +
+                "Add-Type -AssemblyName System.Windows.Forms,System.Drawing\r\n" +
+                "foreach ($line in [IO.File]::ReadAllLines($Manifest, [Text.Encoding]::UTF8)) {\r\n" +
+                "  if ([string]::IsNullOrWhiteSpace($line)) { continue }\r\n" +
+                "  $parts = $line.Split('|', 2)\r\n" +
+                "  $r = New-Object System.Resources.ResXResourceReader($parts[0])\r\n" +
+                "  $r.BasePath = [IO.Path]::GetDirectoryName($parts[0])\r\n" +
+                "  $w = New-Object System.Resources.ResourceWriter($parts[1])\r\n" +
+                "  try { foreach ($d in $r) { $w.AddResource([string]$d.Key, $d.Value) }; $w.Generate() }\r\n" +
+                "  finally { $w.Close(); $r.Close() }\r\n" +
+                "}\r\n",
+                new UTF8Encoding(false));
+        }
+        Count = lines.Count;
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!-- Converts preserialized .resources emitted by MSBuild Core back to classic .NET Framework .resources so
+       the built plugin DLL loads on any XrmToolBox host without requiring System.Resources.Extensions.dll at run time. -->
+  <Target Name="XrmToolsClassicResGen" AfterTargets="CoreResGen" BeforeTargets="Compile"
+          Condition="'$(MSBuildRuntimeType)' == 'Core' And '$(OS)' == 'Windows_NT' And '@(EmbeddedResource)' != ''">
+    <XrmToolsFilterPreserializedResources EmbeddedResources="@(EmbeddedResource)"
+                                           IntermediateDir="$(IntermediateOutputPath)"
+                                           ManifestFile="$(IntermediateOutputPath)_classic_resx.txt"
+                                           ScriptFile="$(IntermediateOutputPath)_classic_resx.ps1">
+      <Output TaskParameter="Count" PropertyName="_XrmToolsClassicResxCount" />
+    </XrmToolsFilterPreserializedResources>
+    <Exec Condition="'$(_XrmToolsClassicResxCount)' != '0'"
+          Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(IntermediateOutputPath)_classic_resx.ps1&quot; -Manifest &quot;$(IntermediateOutputPath)_classic_resx.txt&quot;" />
+  </Target>
+
+  <!-- The upstream csproj sets PostBuildEvent after this file is imported, so it can only be cleared at run time,
+       and early: CoreBuild's own dependencies already include the PostBuildEvent target. -->
+  <Target Name="XrmToolsNoPostBuildEvent" BeforeTargets="BeforeBuild" Condition="'$(MSBuildRuntimeType)' == 'Core'">
+    <PropertyGroup>
+      <PostBuildEvent></PostBuildEvent>
+    </PropertyGroup>
+  </Target>
+
+  <!--
+    Copies the built plugin into XrmToolBox's Plugins folder after a Debug build (what a plain `dotnet build` does),
+    so there is no manual copy. Skipped when the folder doesn't exist (CI, other machines) and for Release builds.
+      dotnet build -p:DeployToXrmToolBox=false     do not deploy
+      dotnet build -c Release -p:DeployToXrmToolBox=true     deploy a Release build
+      -p:XrmToolBoxPluginsDir=<folder>             another Plugins folder
+    If XrmToolBox is open the DLL is locked: you get a warning and the build still succeeds. The DLL it replaces is
+    saved in obj\deploy-backup.
+  -->
+  <PropertyGroup Condition="'$(MSBuildRuntimeType)' == 'Core'">
+    <XrmToolBoxPluginsDir Condition="'$(XrmToolBoxPluginsDir)' == ''">$(APPDATA)\MscrmTools\XrmToolBox\Plugins</XrmToolBoxPluginsDir>
+    <DeployToXrmToolBox Condition="'$(DeployToXrmToolBox)' == '' And '$(Configuration)' == 'Debug'">true</DeployToXrmToolBox>
+  </PropertyGroup>
+  <Target Name="DeployToXrmToolBox" AfterTargets="Build" Condition="'$(MSBuildRuntimeType)' == 'Core' And '$(DeployToXrmToolBox)' == 'true' And Exists('$(XrmToolBoxPluginsDir)')">
+    <Copy SourceFiles="$(XrmToolBoxPluginsDir)\$(TargetFileName)" DestinationFolder="$(MSBuildProjectDirectory)\obj\deploy-backup"
+          Condition="Exists('$(XrmToolBoxPluginsDir)\$(TargetFileName)')" Retries="0" ContinueOnError="true" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(XrmToolBoxPluginsDir)" Retries="0" ContinueOnError="WarnAndContinue">
+      <Output TaskParameter="CopiedFiles" ItemName="_XrmToolBoxDeployed" />
+    </Copy>
+    <Message Condition="'@(_XrmToolBoxDeployed)' != ''" Importance="high" Text="Deployed $(TargetFileName) to $(XrmToolBoxPluginsDir) (close XrmToolBox first if you see a copy warning)" />
+  </Target>
+</Project>

@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
 VisualStudioVersion = 15.0.27428.2037
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MsCrmTools.WebResourcesManager", "MsCrmTools.WebResourcesManager\MsCrmTools.WebResourcesManager.csproj", "{DD6AF32E-4585-44A8-8561-D656A53336D3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MsCrmTools.WebResourcesManager", "src\MsCrmTools.WebResourcesManager\MsCrmTools.WebResourcesManager.csproj", "{DD6AF32E-4585-44A8-8561-D656A53336D3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
